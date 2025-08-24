@@ -1,0 +1,6 @@
+@AstrofotografiaAPI_HostAddress = http://localhost:5181
+
+GET {{AstrofotografiaAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
