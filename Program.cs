@@ -1,16 +1,29 @@
+using AstrofotografiaAPI.Dominio.Interfaces;
+using AstrofotografiaAPI.Dominio.Servicos;
 using AstrofotografiaAPI.DTOs;
-using AstroImageApi.Data;
+using AstrofotografiaAPI.Infraestrutura.Db;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContext<AppDbContext>();
+
+builder.Services.AddScoped<IAdministradorServico, AdministradorServico>();
+
+builder.Services.AddDbContext<DbContexto>(options =>
+{
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("mysql"),
+        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("mysql"))
+        );
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();  // Para documentação
 
 var app = builder.Build();
 
-app.MapPost("/login", (LoginDTO loginDTO) =>
+app.MapPost("/login", ([FromBody] LoginDTO loginDTO, IAdministradorServico administradorServico) =>
 {
-    if (loginDTO.Email == "adm@teste.com" && loginDTO.Senha == "123456")
+    if (administradorServico.Login(loginDTO) != null)
     {
         return Results.Ok("Login com sucesso!");
     }
