@@ -11,6 +11,7 @@ public class DbContexto : DbContext
         _configuracaoAppSettings = configuracaoAppSettigs;
     }
     public DbSet<Administrador> Administradores { get; set; } = default!;
+    public DbSet<AstroImagem> Astroimagens { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
